@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lupeni Hydro — Pěstujte chytře. Pěstujte hydroponicky.</title>
+<meta name="description" content="Lupeni Hydro je nejmodernější česká platforma pro hydroponii — návody, komunita, AI nástroje a technologie pro pěstování rostlin bez půdy.">
+<meta name="theme-color" content="#060a08">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Lupeni Hydro — Pěstujte chytře. Pěstujte hydroponicky.">
+<meta property="og:description" content="Nejmodernější česká platforma pro hydroponii, návody, komunitu a technologie.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.lupenihydro.cz">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg style="display:none" aria-hidden="true">
+<defs>
+<symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M5 21c-1-5 0-10 4-14C13 3 18 2 21 2c0 3-1 8-5 12-4 4-9 5-14 4-1-3 0-7 3-10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 18c2-3 5-6 8-9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="icon-droplet" viewBox="0 0 24 24"><path d="M12 2.5C9 7 5.5 11.5 5.5 15.2 5.5 19 8.4 21.5 12 21.5s6.5-2.5 6.5-6.3C18.5 11.5 15 7 12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="icon-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5.5 4 8.5 8 10 4-1.5 8-4.5 8-10v-6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 12.2l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="icon-trending" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icon-layers" viewBox="0 0 24 24"><path d="M12 3 21 8l-9 5-9-5 9-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 13l9 5 9-5M3 16.5l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+<symbol id="icon-calculator" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 6.5h8M8 11h2M11.5 11h2M15 11h2M8 14.5h2M11.5 14.5h2M15 14.5h2M8 18h2M11.5 18h2M15 18h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="icon-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 1 0-5.6 5.6L3 18l3 3 5.9-5.9a4 4 0 0 0 5.6-5.6l-2.3 2.3-2-2 2.3-2.3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="icon-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5 7L13 5l2.5 7H21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icon-chat" viewBox="0 0 24 24"><path d="M4 4.5h16v12H9l-5 4v-4H4v-12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9.5h8M8 13h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+<symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M15.5 5.2A3.2 3.2 0 0 1 16 11.5M17.5 14.3c2.3.5 4 2.6 4 5.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 5.5c2.5-1.5 5.5-1.5 8 0v14c-2.5-1.5-5.5-1.5-8 0v-14Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 5.5c-2.5-1.5-5.5-1.5-8 0v14c2.5-1.5 5.5-1.5 8 0v-14Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="icon-beaker" viewBox="0 0 24 24"><path d="M9 2.5h6M10 2.5v7L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9.5v-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 15.5h10" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 6.5l8 6.5 8-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icon-phone" viewBox="0 0 24 24"><path d="M6 3.5h3l1.5 4.5-2 2a13 13 0 0 0 6 6l2-2 4.5 1.5v3a2 2 0 0 1-2.2 2C11 20 4 13 3.5 5.7A2 2 0 0 1 6 3.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.3 7-12A7 7 0 0 0 5 9.5c0 5.7 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="icon-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="icon-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.9 6.2.7-4.7 4.3 1.3 6.1L12 16.9 6.4 20l1.3-6.1L3 9.6l6.2-.7L12 3Z" fill="currentColor" stroke="currentColor" stroke-width="1"/></symbol>
+<symbol id="icon-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icon-send" viewBox="0 0 24 24"><path d="M3 11.5L21 3l-8.5 18-2.3-7.2L3 11.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></symbol>
+<symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M14 21v-7h2.5l.5-3H14V8.8c0-.9.3-1.5 1.6-1.5H17V4.3C16.6 4.2 15.6 4 14.5 4 12 4 10.3 5.5 10.3 8.3V11H8v3h2.3v7Z" fill="currentColor"/></symbol>
+<symbol id="icon-youtube" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 9.5l5 2.5-5 2.5v-5Z" fill="currentColor"/></symbol>
+<symbol id="icon-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 10.5v6M7.5 7.8v.1M11.5 16.5v-3.5c0-1.5 1-2.5 2.3-2.5 1.2 0 2.2 1 2.2 2.5v3.5M11.5 10.5v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
+
+<!-- ============ CUSTOM CURSOR GLOW (decorative) ============ -->
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a href="#hero" class="brand" aria-label="Lupeni Hydro — domů">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><use href="#icon-leaf"/></svg>
+      </span>
+      <span class="brand-name">Lupeni<span class="brand-accent">Hydro</span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Hlavní navigace">
+      <a href="#co-je-hydroponie">Hydroponie</a>
+      <a href="#vyhody">Výhody</a>
+      <a href="#ai-nastroje">AI nástroje</a>
+      <a href="#komunita">Komunita</a>
+      <a href="#navody">Návody</a>
+      <a href="#systemy">Systémy</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+
+    <div class="navbar-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Přepnout světlý/tmavý režim" title="Přepnout režim">
+        <svg viewBox="0 0 24 24" width="19" height="19" class="theme-icon-sun"><use href="#icon-sun"/></svg>
+        <svg viewBox="0 0 24 24" width="19" height="19" class="theme-icon-moon"><use href="#icon-moon"/></svg>
+      </button>
+      <a href="#kontakt" class="btn btn-primary btn-sm nav-cta">Začít zdarma</a>
+      <button class="icon-btn nav-burger" id="navBurger" aria-label="Otevřít menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" width="22" height="22" class="burger-open"><use href="#icon-menu"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" class="burger-close"><use href="#icon-x"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <svg class="hero-flowlines" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <path class="flow-path" d="M-50 700 C 250 650, 350 780, 600 720 S 950 600, 1250 660 S 1500 600 1550 650" />
+      <path class="flow-path flow-path-2" d="M-50 420 C 300 380, 420 520, 700 460 S 1050 360 1300 430 S 1500 460 1550 420" />
+      <path class="flow-path flow-path-3" d="M-50 200 C 280 240, 460 120, 760 190 S 1100 260 1550 180" />
+    </svg>
+    <div class="hero-rows" aria-hidden="true">
+      <div class="hero-row"></div>
+      <div class="hero-row"></div>
+      <div class="hero-row"></div>
+    </div>
+    <div class="leaf-particles" id="leafParticles"></div>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy" data-reveal>
+      <span class="eyebrow"><span class="eyebrow-dot"></span>HYDROPONIE 2.0 · ČESKÁ PLATFORMA</span>
+      <h1 class="hero-title">Pěstujte chytře.<br>Pěstujte <span class="text-gradient">hydroponicky.</span></h1>
+      <p class="hero-subtitle">Nejmodernější česká platforma pro hydroponii, návody, komunitu a technologie. Vše, co potřebujete k pěstování bez půdy — na jednom místě.</p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn btn-primary btn-lg">
+          <span>Začít zdarma</span>
+          <svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-arrow-right"/></svg>
+        </a>
+        <a href="#komunita" class="btn btn-glass btn-lg">Připojit se ke komunitě</a>
+      </div>
+      <div class="hero-trust">
+        <div class="avatar-stack" aria-hidden="true">
+          <span style="--c:#1f8f56"></span>
+          <span style="--c:#2bd97c"></span>
+          <span style="--c:#5eead4"></span>
+          <span style="--c:#0f4a30"></span>
+        </div>
+        <p><strong>1 000+</strong> pěstitelů už pěstuje chytřeji</p>
+      </div>
+    </div>
+
+    <div class="hero-hud" data-reveal aria-hidden="true">
+      <div class="hud-card glass">
+        <div class="hud-header">
+          <span class="hud-status"><span class="pulse-dot"></span>Systém Lupeni · Živě</span>
+          <span class="hud-time" id="hudTime">--:--:--</span>
+        </div>
+        <div class="hud-grid">
+          <div class="hud-metric">
+            <span class="hud-label">pH ROZTOKU</span>
+            <span class="hud-value" id="hudPh">6.2</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-label">EC (mS/cm)</span>
+            <span class="hud-value" id="hudEc">1.8</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-label">TEPLOTA</span>
+            <span class="hud-value" id="hudTemp">21.4°C</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-label">HLADINA VODY</span>
+            <span class="hud-value" id="hudWater">94%</span>
+          </div>
+        </div>
+        <div class="hud-footer">
+          <span class="hud-tag hud-tag-ok">Stav: Optimální</span>
+        </div>
+      </div>
+      <div class="hud-card-deco glass" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20"><use href="#icon-cpu"/></svg>
+        <span>Monitorováno senzory 24/7</span>
+      </div>
+    </div>
+  </div>
+
+  <a href="#statistiky" class="scroll-cue" aria-label="Posunout dolů">
+    <span>Posunout</span>
+    <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-chevron"/></svg>
+  </a>
+</section>
+
+<!-- ============ 2. STATISTIKY ============ -->
+<section class="stats-section" id="statistiky">
+  <div class="container">
+    <div class="stats-grid" data-reveal>
+      <div class="stat-card glass">
+        <span class="stat-number" data-target="1000" data-suffix="+">0</span>
+        <span class="stat-label">Členů komunity</span>
+      </div>
+      <div class="stat-card glass">
+        <span class="stat-number" data-target="500" data-suffix="+">0</span>
+        <span class="stat-label">Odborných článků</span>
+      </div>
+      <div class="stat-card glass">
+        <span class="stat-number" data-target="100" data-suffix="+">0</span>
+        <span class="stat-label">Praktických návodů</span>
+      </div>
+      <div class="stat-card glass">
+        <span class="stat-number" data-target="50" data-suffix="+">0</span>
+        <span class="stat-label">Nástrojů a kalkulaček</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. CO JE HYDROPONIE ============ -->
+<section class="section" id="co-je-hydroponie">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow eyebrow-static">ZÁKLADY</span>
+      <h2 class="section-title">Co je hydroponie?</h2>
+      <p class="section-subtitle">Pěstování rostlin bez půdy, ve kterém živiny dodává přímo voda. Přesnější, rychlejší a udržitelnější způsob, jak pěstovat zeleninu, byliny i ovoce — kdekoli a kdykoli.</p>
+    </div>
+
+    <div class="explain-grid">
+      <div class="explain-visual glass" data-reveal aria-hidden="true">
+        <svg viewBox="0 0 360 320" class="cross-section">
+          <defs>
+            <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2bd97c" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#0f4a30" stop-opacity="0.55"/>
+            </linearGradient>
+          </defs>
+          <rect x="30" y="180" width="300" height="110" rx="14" fill="url(#waterGrad)" stroke="#2bd97c" stroke-opacity="0.5" stroke-width="1.5"/>
+          <g class="bubble-group">
+            <circle class="bubble" cx="80" cy="270" r="3"/>
+            <circle class="bubble" cx="160" cy="265" r="2.4"/>
+            <circle class="bubble" cx="240" cy="272" r="3.2"/>
+            <circle class="bubble" cx="290" cy="260" r="2.2"/>
+            <circle class="bubble" cx="120" cy="255" r="2"/>
+          </g>
+          <g stroke="#cdebd9" stroke-width="1.4" fill="none" opacity="0.85">
+            <path d="M90 180 C 85 150, 70 130, 60 100"/>
+            <path d="M90 180 C 95 145, 110 120, 100 90"/>
+            <path d="M90 180 C 100 150, 120 135, 130 100"/>
+            <path d="M180 180 C 175 150, 160 130, 150 95"/>
+            <path d="M180 180 C 185 145, 200 120, 195 85"/>
+            <path d="M180 180 C 190 150, 205 130, 220 100"/>
+            <path d="M270 180 C 265 150, 250 130, 245 95"/>
+            <path d="M270 180 C 280 150, 295 130, 300 95"/>
+          </g>
+          <g>
+            <ellipse cx="90" cy="178" rx="22" ry="7" fill="#0d1512" stroke="#2bd97c" stroke-width="1.5"/>
+            <ellipse cx="180" cy="178" rx="22" ry="7" fill="#0d1512" stroke="#2bd97c" stroke-width="1.5"/>
+            <ellipse cx="270" cy="178" rx="22" ry="7" fill="#0d1512" stroke="#2bd97c" stroke-width="1.5"/>
+          </g>
+          <g fill="#3fe48a">
+            <path d="M60 100c-14-6-22-22-18-38 16 2 28 14 30 28 10-10 26-12 38-4-6 14-22 22-36 20-2 4-8 0-14-6Z"/>
+            <path d="M150 95c-14-6-22-22-18-38 16 2 28 14 30 28 10-10 26-12 38-4-6 14-22 22-36 20-2 4-8 0-14-6Z"/>
+            <path d="M245 95c-14-6-22-22-18-38 16 2 28 14 30 28 10-10 26-12 38-4-6 14-22 22-36 20-2 4-8 0-14-6Z"/>
+          </g>
+          <text x="180" y="305" text-anchor="middle" class="diagram-label">Živný roztok · kořeny · kyslík</text>
+        </svg>
+      </div>
+
+      <div class="explain-cards">
+        <div class="mini-card" data-reveal>
+          <span class="mini-icon"><svg viewBox="0 0 24 24" width="20" height="20"><use href="#icon-layers"/></svg></span>
+          <div>
+            <h3>Bez půdy</h3>
+            <p>Rostliny rostou v inertním substrátu nebo přímo ve vodě — kořeny mají prostor a přístup ke vzduchu.</p>
+          </div>
+        </div>
+        <div class="mini-card" data-reveal>
+          <span class="mini-icon"><svg viewBox="0 0 24 24" width="20" height="20"><use href="#icon-droplet"/></svg></span>
+          <div>
+            <h3>Přesná výživa</h3>
+            <p>Živiny rozpuštěné ve vodě se dostávají ke kořenům okamžitě, bez ztrát v půdě.</p>
+          </div>
+        </div>
+        <div class="mini-card" data-reveal>
+          <span class="mini-icon"><svg viewBox="0 0 24 24" width="20" height="20"><use href="#icon-cpu"/></svg></span>
+          <div>
+            <h3>Kontrolované prostředí</h3>
+            <p>Světlo, teplotu a vlhkost máte plně pod kontrolou — nezávisle na počasí venku.</p>
+          </div>
+        </div>
+        <div class="mini-card" data-reveal>
+          <span class="mini-icon"><svg viewBox="0 0 24 24" width="20" height="20"><use href="#icon-leaf"/></svg></span>
+          <div>
+            <h3>Méně zdrojů, více úrody</h3>
+            <p>Až o 90 % méně vody než klasické pěstování v půdě, při srovnatelné nebo vyšší úrodě.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. VÝHODY ============ -->
+<section class="section section-alt" id="vyhody">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow eyebrow-static">PROČ HYDROPONIE</span>
+      <h2 class="section-title">Výhody, které mění pěstování</h2>
+      <p class="section-subtitle">Hydroponie není jen trend — je to návrat k efektivitě, podpořený technologií.</p>
+    </div>
+
+    <div class="benefits-grid">
+      <article class="benefit-card glass" data-reveal>
+        <span class="benefit-icon"><svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-droplet"/></svg></span>
+        <h3>Úspora vody</h3>
+        <p>Recirkulační systémy šetří až 90 % vody oproti pěstování v půdě.</p>
+      </article>
+      <article class="benefit-card glass" data-reveal>
+        <span class="benefit-icon"><svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-trending"/></svg></span>
+        <h3>Rychlejší růst</h3>
+        <p>Kořeny mají okamžitý přístup k živinám — rostliny rostou až o 50 % rychleji.</p>
+      </article>
+      <article class="benefit-card glass" data-reveal>
+        <span class="benefit-icon"><svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-layers"/></svg></span>
+        <h3>Vyšší výnosy</h3>
+        <p>Hustší výsadba a optimalizované podmínky znamenají více úrody z menší plochy.</p>
+      </article>
+      <article class="benefit-card glass" data-reveal>
+        <span class="benefit-icon"><svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-calendar"/></svg></span>
+        <h3>Celoroční pěstování</h3>
+        <p>Nezávislost na počasí a ročních obdobích díky plně kontrolovanému prostředí.</p>
+      </article>
+      <article class="benefit-card glass" data-reveal>
+        <span class="benefit-icon"><svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-shield"/></svg></span>
+        <h3>Méně škůdců</h3>
+        <p>Bez půdy mizí většina půdních škůdců, plevele i houbových chorob.</p>
+      </article>
+      <article class="benefit-card glass" data-reveal>
+        <span class="benefit-icon"><svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-cpu"/></svg></span>
+        <h3>Technologie budoucnosti</h3>
+        <p>Senzory, automatizace a AI dělají z hydroponie pěstování pro 21. století.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. AI NÁSTROJE ============ -->
+<section class="section" id="ai-nastroje">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow eyebrow-static">CHYTRÉ NÁSTROJE</span>
+      <h2 class="section-title">AI nástroje pro vaše pěstování</h2>
+      <p class="section-subtitle">Interaktivní pomocníci, kteří vám pomohou rozhodovat se rychleji a pěstovat lépe. Vyzkoušejte ukázky přímo zde.</p>
+    </div>
+
+    <div class="tools-grid">
+
+      <!-- AI Assistant -->
+      <article class="tool-card glass" data-reveal data-tool="assistant">
+        <header class="tool-head">
+          <span class="tool-icon"><svg viewBox="0 0 24 24" width="22" height="22"><use href="#icon-chat"/></svg></span>
+          <div>
+            <h3>AI Hydroponic Assistant</h3>
+            <p>Zeptejte se na cokoliv o pěstování a dostaňte okamžitou odpověď.</p>
+          </div>
+        </header>
+        <button class="btn btn-glass btn-sm tool-toggle" aria-expanded="false">
+          <span>Vyzkoušet ukázku</span>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-chevron"/></svg>
+        </button>
+        <div class="tool-panel">
+          <div class="tool-panel-inner">
+            <div class="chat-window" id="chatWindow">
+              <div class="chat-msg chat-msg-bot">Ahoj! Jsem ukázkový asistent Lupeni. Zkuste se zeptat na pH, žluté listy nebo Kratky metodu.</div>
+            </div>
+            <form class="chat-form" id="chatForm">
+              <input type="text" id="chatInput" placeholder="Napište svůj dotaz…" aria-label="Dotaz na AI asistenta" autocomplete="off">
+              <button type="submit" class="icon-btn icon-btn-accent" aria-label="Odeslat dotaz">
+                <svg viewBox="0 0 24 24" width="17" height="17"><use href="#icon-send"/></svg>
+              </button>
+            </form>
+            <p class="tool-note">Ukázková demo verze · plná AI je dostupná členům komunity</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kalkulačka živin -->
+      <article class="tool-card glass" data-reveal data-tool="calculator">
+        <header class="tool-head">
+          <span class="tool-icon"><svg viewBox="0 0 24 24" width="22" height="22"><use href="#icon-calculator"/></svg></span>
+          <div>
+            <h3>Kalkulačka živin</h3>
+            <p>Spočítejte přesné dávkování živin podle objemu nádrže a fáze růstu.</p>
+          </div>
+        </header>
+        <button class="btn btn-glass btn-sm tool-toggle" aria-expanded="false">
+          <span>Vyzkoušet ukázku</span>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-chevron"/></svg>
+        </button>
+        <div class="tool-panel">
+          <div class="tool-panel-inner">
+            <div class="field-row">
+              <label for="calcVolume">Objem nádrže (litry)</label>
+              <input type="number" id="calcVolume" min="1" value="20" inputmode="numeric">
+            </div>
+            <div class="field-row">
+              <label for="calcStage">Fáze růstu</label>
+              <select id="calcStage">
+                <option value="2">Sazenice</option>
+                <option value="4" selected>Vegetativní fáze</option>
+                <option value="6">Květ / plodnice</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-sm" id="calcBtn" type="button">Spočítat dávkování</button>
+            <div class="result-box" id="calcResult" hidden></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Builder -->
+      <article class="tool-card glass" data-reveal data-tool="builder">
+        <header class="tool-head">
+          <span class="tool-icon"><svg viewBox="0 0 24 24" width="22" height="22"><use href="#icon-wrench"/></svg></span>
+          <div>
+            <h3>Builder hydroponických systémů</h3>
+            <p>Navrhněte si vlastní systém krok za krokem podle vašich cílů.</p>
+          </div>
+        </header>
+        <button class="btn btn-glass btn-sm tool-toggle" aria-expanded="false">
+          <span>Vyzkoušet ukázku</span>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-chevron"/></svg>
+        </button>
+        <div class="tool-panel">
+          <div class="tool-panel-inner">
+            <p class="tool-label">Co je pro vás nejdůležitější?</p>
+            <div class="chip-group" id="builderChips">
+              <button class="chip" type="button" data-goal="zacatecnik">Jsem začátečník</button>
+              <button class="chip" type="button" data-goal="rychlost">Rychlost růstu</button>
+              <button class="chip" type="button" data-goal="vynos">Maximální výnos</button>
+              <button class="chip" type="button" data-goal="prostor">Málo prostoru</button>
+            </div>
+            <div class="result-box" id="builderResult" hidden></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Diagnostika -->
+      <article class="tool-card glass" data-reveal data-tool="diagnostics">
+        <header class="tool-head">
+          <span class="tool-icon"><svg viewBox="0 0 24 24" width="22" height="22"><use href="#icon-activity"/></svg></span>
+          <div>
+            <h3>Diagnostika problémů rostlin</h3>
+            <p>Vyberte příznak a zjistěte, co vaší rostlině pravděpodobně chybí.</p>
+          </div>
+        </header>
+        <button class="btn btn-glass btn-sm tool-toggle" aria-expanded="false">
+          <span>Vyzkoušet ukázku</span>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-chevron"/></svg>
+        </button>
+        <div class="tool-panel">
+          <div class="tool-panel-inner">
+            <div class="field-row">
+              <label for="diagSymptom">Příznak na rostlině</label>
+              <select id="diagSymptom">
+                <option value="zlute">Žluté listy</option>
+                <option value="hnede">Hnědé okraje listů</option>
+                <option value="vadnuti">Vadnutí i s vlhkým substrátem</option>
+                <option value="pomaly">Pomalý / zastavený růst</option>
+                <option value="plisen">Plíseň na kořenech</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-sm" id="diagBtn" type="button">Zjistit příčinu</button>
+            <div class="result-box" id="diagResult" hidden></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. KOMUNITA ============ -->
+<section class="section section-alt" id="komunita">
+  <div class="container community-grid">
+    <div class="community-copy" data-reveal>
+      <span class="eyebrow eyebrow-static">ČLENSKÁ ZÓNA</span>
+      <h2 class="section-title">Komunita, která pěstuje společně</h2>
+      <p class="section-subtitle">Lupeni Hydro spojuje začátečníky i pokročilé pěstitele na jednom místě. Sdílejte zkušenosti, ptejte se a rostěte rychleji s podporou ostatních.</p>
+      <ul class="benefit-list">
+        <li><svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-check"/></svg> Exkluzivní návody pouze pro členy</li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-check"/></svg> Aktivní fórum a diskuze</li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-check"/></svg> Databáze rostlin a jejich nároků</li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-check"/></svg> Plný přístup k AI nástrojům</li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-check"/></svg> Konzultace s odborníky na hydroponii</li>
+      </ul>
+      <a href="#kontakt" class="btn btn-primary btn-lg">Připojit se ke komunitě</a>
+    </div>
+
+    <div class="community-visual" data-reveal>
+      <div class="glass community-card">
+        <div class="community-card-top">
+          <span class="hud-status"><span class="pulse-dot"></span>Online nyní</span>
+          <span class="community-count" id="onlineCount">238</span>
+        </div>
+        <div class="community-feed">
+          <div class="feed-item"><span class="feed-avatar" style="--c:#2bd97c">JK</span><div><strong>Jana K.</strong><p>Sdílela výsledky Kratky metody — 4. týden 🌱</p></div></div>
+          <div class="feed-item"><span class="feed-avatar" style="--c:#5eead4">MP</span><div><strong>Martin P.</strong><p>Zeptal se na EC hodnoty pro rajčata</p></div></div>
+          <div class="feed-item"><span class="feed-avatar" style="--c:#1f8f56">TH</span><div><strong>Tereza H.</strong><p>Přidala recenzi NFT systému</p></div></div>
+          <div class="feed-item"><span class="feed-avatar" style="--c:#0f4a30">RV</span><div><strong>Robert V.</strong><p>Dokončil konzultaci ohledně plísně na kořenech</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. ČLÁNKY A NÁVODY ============ -->
+<section class="section" id="navody">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow eyebrow-static">ZNALOSTNÍ BÁZE</span>
+      <h2 class="section-title">Články a návody</h2>
+      <p class="section-subtitle">Praktické postupy, srovnání a tipy od zkušených pěstitelů a odborníků.</p>
+    </div>
+
+    <div class="blog-grid">
+      <article class="blog-card glass" data-reveal>
+        <div class="blog-thumb thumb-1" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><use href="#icon-beaker"/></svg></div>
+        <div class="blog-body">
+          <span class="blog-tag">Návod</span>
+          <h3>Kratky metoda: Jak začít pěstovat bez elektřiny</h3>
+          <p>Nejjednodušší vstup do hydroponie — bez čerpadel, bez vzduchování, jen voda a živiny.</p>
+          <div class="blog-meta"><span>6 min čtení</span><a href="#" class="blog-link">Číst více <svg viewBox="0 0 24 24" width="14" height="14"><use href="#icon-arrow-right"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="blog-card glass" data-reveal>
+        <div class="blog-thumb thumb-2" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><use href="#icon-layers"/></svg></div>
+        <div class="blog-body">
+          <span class="blog-tag">Srovnání</span>
+          <h3>NFT vs DWC: Který systém je pro vás ten pravý?</h3>
+          <p>Rozdíly v nákladech, údržbě a vhodnosti pro různé typy rostlin.</p>
+          <div class="blog-meta"><span>8 min čtení</span><a href="#" class="blog-link">Číst více <svg viewBox="0 0 24 24" width="14" height="14"><use href="#icon-arrow-right"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="blog-card glass" data-reveal>
+        <div class="blog-thumb thumb-3" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><use href="#icon-shield"/></svg></div>
+        <div class="blog-body">
+          <span class="blog-tag">Tipy</span>
+          <h3>5 nejčastějších chyb začátečníků v hydroponii</h3>
+          <p>Co dělá většina nováčků špatně — a jak se těmto chybám vyhnout.</p>
+          <div class="blog-meta"><span>5 min čtení</span><a href="#" class="blog-link">Číst více <svg viewBox="0 0 24 24" width="14" height="14"><use href="#icon-arrow-right"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="blog-card glass" data-reveal>
+        <div class="blog-thumb thumb-4" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><use href="#icon-droplet"/></svg></div>
+        <div class="blog-body">
+          <span class="blog-tag">Technika</span>
+          <h3>Jak nastavit pH a EC pro maximální výnos</h3>
+          <p>Kompletní průvodce měřením a úpravou živného roztoku krok za krokem.</p>
+          <div class="blog-meta"><span>7 min čtení</span><a href="#" class="blog-link">Číst více <svg viewBox="0 0 24 24" width="14" height="14"><use href="#icon-arrow-right"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="blog-card glass" data-reveal>
+        <div class="blog-thumb thumb-5" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><use href="#icon-sparkles"/></svg></div>
+        <div class="blog-body">
+          <span class="blog-tag">Technologie</span>
+          <h3>Aeroponie: Pěstování budoucnosti ve vzduchu</h3>
+          <p>Jak funguje nejpokročilejší technika pěstování bez substrátu i bez vody kolem kořenů.</p>
+          <div class="blog-meta"><span>9 min čtení</span><a href="#" class="blog-link">Číst více <svg viewBox="0 0 24 24" width="14" height="14"><use href="#icon-arrow-right"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="blog-card glass" data-reveal>
+        <div class="blog-thumb thumb-6" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><use href="#icon-leaf"/></svg></div>
+        <div class="blog-body">
+          <span class="blog-tag">DIY</span>
+          <h3>Bylinky doma: Mini-systém na kuchyňský pult</h3>
+          <p>Postavte si vlastní malý hydroponický systém na bazalku, mátu a další bylinky.</p>
+          <div class="blog-meta"><span>4 min čtení</span><a href="#" class="blog-link">Číst více <svg viewBox="0 0 24 24" width="14" height="14"><use href="#icon-arrow-right"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. HYDROPONICKÉ SYSTÉMY ============ -->
+<section class="section section-alt" id="systemy">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow eyebrow-static">TECHNOLOGIE</span>
+      <h2 class="section-title">Hydroponické systémy</h2>
+      <p class="section-subtitle">Pět hlavních technik pěstování bez půdy — vyberte si podle prostoru, rozpočtu a zkušeností.</p>
+    </div>
+
+    <div class="systems-grid">
+
+      <article class="system-card glass" data-reveal>
+        <div class="system-diagram" aria-hidden="true">
+          <svg viewBox="0 0 220 140">
+            <rect x="14" y="92" width="192" height="12" rx="6" class="sys-pipe"/>
+            <circle cx="40" cy="98" r="16" class="sys-pot"/>
+            <circle cx="100" cy="98" r="16" class="sys-pot"/>
+            <circle cx="160" cy="98" r="16" class="sys-pot"/>
+            <path d="M40 82 q0 -28 0 -40" class="sys-leafline"/>
+            <path d="M100 82 q0 -28 0 -40" class="sys-leafline"/>
+            <path d="M160 82 q0 -28 0 -40" class="sys-leafline"/>
+            <path d="M210 104 q12 0 12 14 v6 h-208 v-6 q0 -14 12 -14" class="sys-flow"/>
+            <path class="sys-arrow" d="M200 110 l8 5 -8 5"/>
+          </svg>
+        </div>
+        <h3>NFT</h3>
+        <p class="system-full">Nutrient Film Technique</p>
+        <p>Tenký film živného roztoku neustále obtéká kořeny v lehkém sklonu žlabu. Rychlý růst, ideální pro listovou zeleninu.</p>
+        <span class="system-tag">Pro pokročilé</span>
+      </article>
+
+      <article class="system-card glass" data-reveal>
+        <div class="system-diagram" aria-hidden="true">
+          <svg viewBox="0 0 220 140">
+            <rect x="40" y="50" width="140" height="70" rx="10" class="sys-tank"/>
+            <circle cx="110" cy="58" r="18" class="sys-pot"/>
+            <path d="M110 40 q0 -16 0 -26" class="sys-leafline"/>
+            <g class="sys-bubbles">
+              <circle cx="85" cy="105" r="2.4"/>
+              <circle cx="100" cy="100" r="2"/>
+              <circle cx="120" cy="108" r="2.6"/>
+              <circle cx="135" cy="98" r="2.2"/>
+            </g>
+            <rect x="62" y="95" width="10" height="14" rx="2" class="sys-airstone"/>
+          </svg>
+        </div>
+        <h3>DWC</h3>
+        <p class="system-full">Deep Water Culture</p>
+        <p>Kořeny visí přímo v provzdušňovaném živném roztoku. Jednoduchá údržba, vynikající pro rajčata a papriky.</p>
+        <span class="system-tag">Pro mírně pokročilé</span>
+      </article>
+
+      <article class="system-card glass" data-reveal>
+        <div class="system-diagram" aria-hidden="true">
+          <svg viewBox="0 0 220 140">
+            <rect x="50" y="60" width="120" height="60" rx="8" class="sys-tank"/>
+            <circle cx="110" cy="65" r="16" class="sys-pot"/>
+            <path d="M110 49 q0 -14 0 -24" class="sys-leafline"/>
+            <path d="M80 75 v 30 M140 75 v 30" class="sys-static-water"/>
+          </svg>
+        </div>
+        <h3>Kratky</h3>
+        <p class="system-full">Pasivní metoda bez čerpadla</p>
+        <p>Statický živný roztok, žádné čerpadlo ani elektřina. Nejjednodušší a nejlevnější start pro začátečníky.</p>
+        <span class="system-tag">Pro začátečníky</span>
+      </article>
+
+      <article class="system-card glass" data-reveal>
+        <div class="system-diagram" aria-hidden="true">
+          <svg viewBox="0 0 220 140">
+            <rect x="30" y="40" width="160" height="40" rx="8" class="sys-tray"/>
+            <circle cx="65" cy="58" r="13" class="sys-pot"/>
+            <circle cx="110" cy="58" r="13" class="sys-pot"/>
+            <circle cx="155" cy="58" r="13" class="sys-pot"/>
+            <rect x="90" y="95" width="40" height="28" rx="6" class="sys-tank-small"/>
+            <path d="M110 95 v -15" class="sys-flow-vert"/>
+            <path class="sys-arrow-down" d="M104 84 l6 8 6 -8"/>
+          </svg>
+        </div>
+        <h3>Ebb &amp; Flow</h3>
+        <p class="system-full">Záplavová metoda</p>
+        <p>Pěstovací tác se pravidelně zaplavuje a vypouští živný roztok. Flexibilní pro různé typy rostlin a substrátů.</p>
+        <span class="system-tag">Univerzální</span>
+      </article>
+
+      <article class="system-card glass" data-reveal>
+        <div class="system-diagram" aria-hidden="true">
+          <svg viewBox="0 0 220 140">
+            <rect x="50" y="20" width="120" height="30" rx="6" class="sys-lid"/>
+            <circle cx="110" cy="32" r="13" class="sys-pot"/>
+            <path d="M110 19 q0 -10 0 -16" class="sys-leafline"/>
+            <path d="M110 50 v 50" class="sys-rootline"/>
+            <g class="sys-mist">
+              <circle cx="95" cy="75" r="1.8"/>
+              <circle cx="125" cy="80" r="1.6"/>
+              <circle cx="105" cy="95" r="1.8"/>
+              <circle cx="118" cy="100" r="1.6"/>
+              <circle cx="98" cy="110" r="1.6"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Aeroponie</h3>
+        <p class="system-full">Mlžení kořenů ve vzduchu</p>
+        <p>Kořeny volně visí ve vzduchu a jsou pravidelně skrápěny mlhou živného roztoku. Maximální okysličení, nejrychlejší růst.</p>
+        <span class="system-tag">Pokročilá technologie</span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. REFERENCE ============ -->
+<section class="section" id="reference">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow eyebrow-static">ZKUŠENOSTI</span>
+      <h2 class="section-title">Co o nás říkají pěstitelé</h2>
+      <p class="section-subtitle">Stovky uživatelů už s Lupeni Hydro pěstují efektivněji.</p>
+    </div>
+
+    <div class="testimonial-grid">
+      <article class="testimonial-card glass" data-reveal>
+        <div class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+        </div>
+        <p>„Díky kalkulačce živin jsem konečně přestal hádat dávkování. Salát mi roste rychleji než kdy dřív.“</p>
+        <div class="testimonial-author">
+          <span class="feed-avatar" style="--c:#2bd97c">PN</span>
+          <div><strong>Petr Novák</strong><span>Pěstitel, Brno</span></div>
+        </div>
+      </article>
+
+      <article class="testimonial-card glass" data-reveal>
+        <div class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+        </div>
+        <p>„Návody na Kratky metodu mi pomohly začít bez jediné investice do techniky. Komunita je navíc skvěle naladěná.“</p>
+        <div class="testimonial-author">
+          <span class="feed-avatar" style="--c:#5eead4">LH</span>
+          <div><strong>Lucie Horáková</strong><span>Začátečnice, Praha</span></div>
+        </div>
+      </article>
+
+      <article class="testimonial-card glass" data-reveal>
+        <div class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+        </div>
+        <p>„Builder systémů mi doporučil DWC pro moje papriky a měl naprostou pravdu. Výnos se zvýšil o desítky procent.“</p>
+        <div class="testimonial-author">
+          <span class="feed-avatar" style="--c:#1f8f56">TV</span>
+          <div><strong>Tomáš Veselý</strong><span>Farmář, Olomouc</span></div>
+        </div>
+      </article>
+
+      <article class="testimonial-card glass" data-reveal>
+        <div class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-star"/></svg>
+        </div>
+        <p>„Konzultace s odborníkem mi zachránila celou sklizeň bazalky, kterou napadala plíseň na kořenech.“</p>
+        <div class="testimonial-author">
+          <span class="feed-avatar" style="--c:#0f4a30">KS</span>
+          <div><strong>Kateřina Svobodová</strong><span>Hobby pěstitelka, Plzeň</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. FAQ ============ -->
+<section class="section section-alt" id="faq">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow eyebrow-static">OTÁZKY</span>
+      <h2 class="section-title">Často kladené otázky</h2>
+      <p class="section-subtitle">Nenašli jste odpověď? Napište nám v sekci kontakt.</p>
+    </div>
+
+    <div class="faq-list" data-reveal>
+      <div class="faq-item glass">
+        <button class="faq-question" aria-expanded="false">
+          <span>Co potřebuji k začátku s hydroponií?</span>
+          <svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-chevron"/></svg>
+        </button>
+        <div class="faq-answer"><p>Pro start stačí nádoba, síťový květináč, substrát (např. kokosové vlákno nebo keramzit) a hydroponické živiny. Metoda Kratky navíc nepotřebuje žádné čerpadlo ani elektřinu.</p></div>
+      </div>
+      <div class="faq-item glass">
+        <button class="faq-question" aria-expanded="false">
+          <span>Je hydroponické pěstování drahé?</span>
+          <svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-chevron"/></svg>
+        </button>
+        <div class="faq-answer"><p>Vstupní náklady se liší podle systému. Kratky metoda vyjde téměř zadarmo, pokročilé systémy jako NFT nebo aeroponie vyžadují vyšší vstupní investici, která se ale vrací díky vyšším výnosům.</p></div>
+      </div>
+      <div class="faq-item glass">
+        <button class="faq-question" aria-expanded="false">
+          <span>Mohu pěstovat hydroponicky doma v bytě?</span>
+          <svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-chevron"/></svg>
+        </button>
+        <div class="faq-answer"><p>Ano. Mini hydroponické systémy na bylinky nebo salát se vejdou na kuchyňský pult i bez přístupu k zahradě. Jediné, co potřebujete, je zásuvka a trochu světla nebo LED osvětlení.</p></div>
+      </div>
+      <div class="faq-item glass">
+        <button class="faq-question" aria-expanded="false">
+          <span>Jak často musím měnit živný roztok?</span>
+          <svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-chevron"/></svg>
+        </button>
+        <div class="faq-answer"><p>U většiny systémů doporučujeme kompletní výměnu roztoku jednou za 1–2 týdny, s pravidelným doplňováním vody a kontrolou pH a EC mezi tím.</p></div>
+      </div>
+      <div class="faq-item glass">
+        <button class="faq-question" aria-expanded="false">
+          <span>Je hydroponie vhodná pro začátečníky?</span>
+          <svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-chevron"/></svg>
+        </button>
+        <div class="faq-answer"><p>Rozhodně. Metoda Kratky je navržena přesně pro nováčky — bez techniky, bez údržby, jen pravidelná kontrola hladiny vody.</p></div>
+      </div>
+      <div class="faq-item glass">
+        <button class="faq-question" aria-expanded="false">
+          <span>Jaké rostliny lze pěstovat hydroponicky?</span>
+          <svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-chevron"/></svg>
+        </button>
+        <div class="faq-answer"><p>Nejčastěji listovou zeleninu, bylinky, rajčata, papriky a jahody. S pokročilejšími systémy lze pěstovat i okurky nebo melouny.</p></div>
+      </div>
+      <div class="faq-item glass">
+        <button class="faq-question" aria-expanded="false">
+          <span>Potřebuji elektřinu pro všechny systémy?</span>
+          <svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-chevron"/></svg>
+        </button>
+        <div class="faq-answer"><p>Ne. Kratky metoda je zcela pasivní. Ostatní systémy (NFT, DWC, Ebb &amp; Flow, aeroponie) potřebují čerpadlo nebo vzduchování, tedy zdroj elektřiny.</p></div>
+      </div>
+      <div class="faq-item glass">
+        <button class="faq-question" aria-expanded="false">
+          <span>Jak se připojím ke komunitě Lupeni Hydro?</span>
+          <svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-chevron"/></svg>
+        </button>
+        <div class="faq-answer"><p>Vyplňte formulář v sekci Kontakt nebo klikněte na tlačítko „Připojit se ke komunitě“ — ozveme se vám s přístupovými údaji do členské zóny.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. KONTAKT ============ -->
+<section class="section" id="kontakt">
+  <div class="container contact-grid">
+    <div class="contact-copy" data-reveal>
+      <span class="eyebrow eyebrow-static">SPOJTE SE S NÁMI</span>
+      <h2 class="section-title">Napište nám</h2>
+      <p class="section-subtitle">Máte dotaz, nápad na spolupráci, nebo se chcete připojit ke komunitě? Ozvěte se — odpovídáme do 24 hodin.</p>
+
+      <div class="contact-info-list">
+        <div class="contact-info-item">
+          <span class="mini-icon"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-mail"/></svg></span>
+          <span>info@lupenihydro.cz</span>
+        </div>
+        <div class="contact-info-item">
+          <span class="mini-icon"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-phone"/></svg></span>
+          <span>+420 222 333 444</span>
+        </div>
+        <div class="contact-info-item">
+          <span class="mini-icon"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-pin"/></svg></span>
+          <span>Praha, Česká republika</span>
+        </div>
+      </div>
+
+      <div class="social-row" aria-label="Sociální sítě">
+        <a href="#" class="icon-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-instagram"/></svg></a>
+        <a href="#" class="icon-btn" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-facebook"/></svg></a>
+        <a href="#" class="icon-btn" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-youtube"/></svg></a>
+        <a href="#" class="icon-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-linkedin"/></svg></a>
+      </div>
+    </div>
+
+    <form class="contact-form glass" id="contactForm" data-reveal>
+      <div class="field-row">
+        <label for="cfName">Jméno a příjmení</label>
+        <input type="text" id="cfName" name="name" required placeholder="Jana Nováková">
+      </div>
+      <div class="field-row">
+        <label for="cfEmail">E-mail</label>
+        <input type="email" id="cfEmail" name="email" required placeholder="jana@email.cz">
+      </div>
+      <div class="field-row">
+        <label for="cfSubject">Předmět</label>
+        <input type="text" id="cfSubject" name="subject" required placeholder="Dotaz na hydroponický systém">
+      </div>
+      <div class="field-row">
+        <label for="cfMessage">Zpráva</label>
+        <textarea id="cfMessage" name="message" rows="4" required placeholder="Napište nám, s čím vám můžeme pomoct…"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg form-submit">
+        <span>Odeslat zprávu</span>
+        <svg viewBox="0 0 24 24" width="17" height="17"><use href="#icon-send"/></svg>
+      </button>
+      <p class="form-success" id="formSuccess" hidden><svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-check"/></svg> Děkujeme! Zpráva byla odeslána, brzy se ozveme.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <a href="#hero" class="brand" aria-label="Lupeni Hydro — domů">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><use href="#icon-leaf"/></svg></span>
+        <span class="brand-name">Lupeni<span class="brand-accent">Hydro</span></span>
+      </a>
+      <p>Moderní česká platforma pro hydroponii — vzdělávání, komunita a technologie pro pěstování bez půdy.</p>
+      <div class="social-row" aria-label="Sociální sítě">
+        <a href="#" class="icon-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" width="17" height="17"><use href="#icon-instagram"/></svg></a>
+        <a href="#" class="icon-btn" aria-label="Facebook"><svg viewBox="0 0 24 24" width="17" height="17"><use href="#icon-facebook"/></svg></a>
+        <a href="#" class="icon-btn" aria-label="YouTube"><svg viewBox="0 0 24 24" width="17" height="17"><use href="#icon-youtube"/></svg></a>
+        <a href="#" class="icon-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="17" height="17"><use href="#icon-linkedin"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Platforma</h4>
+      <a href="#co-je-hydroponie">Co je hydroponie</a>
+      <a href="#vyhody">Výhody</a>
+      <a href="#ai-nastroje">AI nástroje</a>
+      <a href="#systemy">Systémy</a>
+    </div>
+    <div class="footer-col">
+      <h4>Zdroje</h4>
+      <a href="#navody">Články a návody</a>
+      <a href="#faq">FAQ</a>
+      <a href="#reference">Reference</a>
+      <a href="#komunita">Komunita</a>
+    </div>
+    <div class="footer-col">
+      <h4>Společnost</h4>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#">O nás</a>
+      <a href="#">Kariéra</a>
+      <a href="#">Spolupráce</a>
+    </div>
+
+    <div class="footer-newsletter">
+      <h4>Newsletter</h4>
+      <p>Novinky o hydroponii a nové nástroje jednou za 14 dní.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" placeholder="vas@email.cz" required aria-label="E-mail pro newsletter">
+        <button type="submit" class="btn btn-primary btn-sm">Odebírat</button>
+      </form>
+      <p class="form-success" id="newsletterSuccess" hidden><svg viewBox="0 0 24 24" width="14" height="14"><use href="#icon-check"/></svg> Přihlášeno k odběru.</p>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© <span id="year"></span> Lupeni Hydro. Všechna práva vyhrazena.</p>
+    <div class="footer-legal">
+      <a href="#">Ochrana soukromí</a>
+      <a href="#">Obchodní podmínky</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Zpět nahoru">
+  <svg viewBox="0 0 24 24" width="20" height="20"><use href="#icon-arrow-up"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
